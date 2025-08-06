@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver Proyectos - Sistema de Gestion</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC04;
+            --google-green: #34A853;
+            --google-gray: #5F6368;
+            --google-light-gray: #F8F9FA;
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.15);
+        }
+        
+        .calificacion-badge {
+            font-size: 0.9em;
+            padding: 0.4em 0.8em;
+        }
+        
+        .loading-spinner {
+            display: none;
+        }
+        
+        .stats-card {
+            background: var(--google-blue);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.2);
+            transition: transform 0.2s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .card-header {
+            background: var(--google-blue) !important;
+            border-radius: 12px 12px 0 0 !important;
+        }
+        
+        .btn-google {
+            background: var(--google-blue);
+            border-color: var(--google-blue);
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-google:hover {
+            background: #3367D6;
+            border-color: #3367D6;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .navbar-brand {
+            font-weight: 500;
+            color: var(--google-blue) !important;
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: rgba(66, 133, 244, 0.05);
+        }
+        
+        /* Badges con colores de Google */
+        .badge.bg-success {
+            background-color: var(--google-green) !important;
+        }
+        
+        .badge.bg-primary {
+            background-color: var(--google-blue) !important;
+        }
+        
+        .badge.bg-warning {
+            background-color: var(--google-yellow) !important;
+            color: #333 !important;
+        }
+        
+        .badge.bg-danger {
+            background-color: var(--google-red) !important;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navegacion -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-kanban"></i> Gestion de Proyectos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="bi bi-house"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/crear">
+                            <i class="bi bi-plus-circle"></i> Crear Proyecto
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/proyectos">
+                            <i class="bi bi-list-ul"></i> Ver Proyectos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="mb-0">
+                        <i class="bi bi-list-ul"></i> Lista de Proyectos
+                    </h2>
+                    <a href="/crear" class="btn btn-google">
+                        <i class="bi bi-plus-circle"></i> Nuevo Proyecto
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadisticas -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people fs-1 mb-2"></i>
+                        <h5 class="card-title">Total Proyectos</h5>
+                        <h3 id="totalProyectos">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-star fs-1 mb-2"></i>
+                        <h5 class="card-title">Promedio</h5>
+                        <h3 id="promedioCalificacion">0.0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-trophy fs-1 mb-2"></i>
+                        <h5 class="card-title">Mejor Calificacion</h5>
+                        <h3 id="mejorCalificacion">0.0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-people-fill fs-1 mb-2"></i>
+                        <h5 class="card-title">Grupos Unicos</h5>
+                        <h3 id="gruposUnicos">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Proyectos -->
+        <div class="table-container">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-table"></i> Proyectos Registrados
+                        </h5>
+                        <button class="btn btn-light btn-sm" onclick="cargarProyectos()">
+                            <i class="bi bi-arrow-clockwise"></i> Actualizar
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Loading -->
+                    <div id="loading" class="text-center py-5 loading-spinner">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-2">Cargando proyectos...</p>
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Grupo</th>
+                                    <th>Titulo</th>
+                                    <th>Calificacion</th>
+                                    <th>Fecha Creacion</th>
+                                </tr>
+                            </thead>
+                            <tbody id="proyectosTableBody">
+                                <!-- Los proyectos se cargaran aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mensaje cuando no hay proyectos -->
+                    <div id="noProyectos" class="text-center py-5" style="display: none;">
+                        <i class="bi bi-inbox fs-1 text-muted"></i>
+                        <h5 class="text-muted mt-3">No hay proyectos registrados</h5>
+                        <p class="text-muted">Crea el primer proyecto haciendo clic en "Nuevo Proyecto"</p>
+                        <a href="/crear" class="btn btn-google">
+                            <i class="bi bi-plus-circle"></i> Crear Proyecto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensajes de error -->
+        <div id="mensajeError" class="alert alert-danger mt-3" style="display: none;">
+            <i class="bi bi-exclamation-triangle"></i>
+            <span id="mensajeErrorTexto"></span>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript para cargar proyectos -->
+    <script>
+        // Cargar proyectos al cargar la pagina
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarProyectos();
+        });
+
+        async function cargarProyectos() {
+            const loading = document.getElementById('loading');
+            const tableBody = document.getElementById('proyectosTableBody');
+            const noProyectos = document.getElementById('noProyectos');
+            const mensajeError = document.getElementById('mensajeError');
+
+            // Mostrar loading
+            loading.style.display = 'block';
+            tableBody.innerHTML = '';
+            noProyectos.style.display = 'none';
+            mensajeError.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/proyectos');
+                const data = await response.json();
+
+                if (response.ok) {
+                    const proyectos = data.data;
+                    
+                    if (proyectos.length === 0) {
+                        noProyectos.style.display = 'block';
+                    } else {
+                        // Actualizar estadisticas
+                        actualizarEstadisticas(proyectos);
+                        
+                        // Llenar tabla
+                        proyectos.forEach(proyecto => {
+                            const row = crearFilaProyecto(proyecto);
+                            tableBody.appendChild(row);
+                        });
+                    }
+                } else {
+                    mostrarError(data.message || 'Error al cargar los proyectos');
+                }
+            } catch (error) {
+                mostrarError('Error de conexion. Intenta de nuevo.');
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function crearFilaProyecto(proyecto) {
+            const row = document.createElement('tr');
+            
+            // Formatear fecha
+            const fecha = new Date(proyecto.createdAt).toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // Formatear calificacion
+            let calificacionHTML = '<span class="text-muted">Sin calificar</span>';
+            if (proyecto.calificacion !== null) {
+                const calificacion = parseFloat(proyecto.calificacion);
+                let badgeClass = 'bg-secondary';
+                
+                if (calificacion >= 9.0) badgeClass = 'bg-success'; // Verde Google
+                else if (calificacion >= 7.0) badgeClass = 'bg-primary'; // Azul Google
+                else if (calificacion >= 5.0) badgeClass = 'bg-warning'; // Amarillo Google
+                else badgeClass = 'bg-danger'; // Rojo Google
+                
+                calificacionHTML = `<span class="badge ${badgeClass} calificacion-badge">${calificacion.toFixed(1)}</span>`;
+            }
+
+            row.innerHTML = `
+                <td><strong>#${proyecto.id}</strong></td>
+                <td>
+                    <i class="bi bi-people text-primary"></i>
+                    ${proyecto.grupo}
+                </td>
+                <td>
+                    <i class="bi bi-file-text text-info"></i>
+                    ${proyecto.titulo}
+                </td>
+                <td>${calificacionHTML}</td>
+                <td>
+                    <i class="bi bi-calendar text-muted"></i>
+                    ${fecha}
+                </td>
+            `;
+
+            return row;
+        }
+
+        function actualizarEstadisticas(proyectos) {
+            // Total de proyectos
+            document.getElementById('totalProyectos').textContent = proyectos.length;
+
+            // Calificaciones
+            const calificaciones = proyectos
+                .map(p => p.calificacion)
+                .filter(c => c !== null)
+                .map(c => parseFloat(c));
+
+            if (calificaciones.length > 0) {
+                const promedio = calificaciones.reduce((a, b) => a + b, 0) / calificaciones.length;
+                const mejor = Math.max(...calificaciones);
+                
+                document.getElementById('promedioCalificacion').textContent = promedio.toFixed(1);
+                document.getElementById('mejorCalificacion').textContent = mejor.toFixed(1);
+            } else {
+                document.getElementById('promedioCalificacion').textContent = '0.0';
+                document.getElementById('mejorCalificacion').textContent = '0.0';
+            }
+
+            // Grupos unicos
+            const gruposUnicos = new Set(proyectos.map(p => p.grupo)).size;
+            document.getElementById('gruposUnicos').textContent = gruposUnicos;
+        }
+
+        function mostrarError(mensaje) {
+            document.getElementById('mensajeErrorTexto').textContent = mensaje;
+            document.getElementById('mensajeError').style.display = 'block';
+        }
+    </script>
+</body>
+</html> 

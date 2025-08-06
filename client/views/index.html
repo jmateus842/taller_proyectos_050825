@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestion de Proyectos</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC04;
+            --google-green: #34A853;
+            --google-gray: #5F6368;
+            --google-light-gray: #F8F9FA;
+        }
+        
+        .hero-section {
+            background: var(--google-blue);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .feature-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            box-shadow: 0 2px 8px rgba(66, 133, 244, 0.1);
+            border-radius: 12px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(66, 133, 244, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+        }
+        
+        .feature-icon.blue { color: var(--google-blue); }
+        .feature-icon.red { color: var(--google-red); }
+        .feature-icon.yellow { color: var(--google-yellow); }
+        .feature-icon.green { color: var(--google-green); }
+        
+        .navbar-brand {
+            font-weight: 500;
+            color: var(--google-blue) !important;
+        }
+        
+        .btn-google {
+            background: var(--google-blue);
+            border-color: var(--google-blue);
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-google:hover {
+            background: #3367D6;
+            border-color: #3367D6;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline-google {
+            border-color: white;
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-outline-google:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            color: white;
+            transform: translateY(-1px);
+        }
+        
+        .hero-illustration {
+            position: relative;
+            padding: 2rem;
+        }
+        
+        .hero-illustration i {
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-illustration:hover i {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegacion -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-kanban"></i> Gestion de Proyectos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            <i class="bi bi-house"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/crear">
+                            <i class="bi bi-plus-circle"></i> Crear Proyecto
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/proyectos">
+                            <i class="bi bi-list-ul"></i> Ver Proyectos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seccion Hero -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-start">
+                    <h1 class="display-4 fw-bold mb-4">
+                        ¡Hola! Soy tu asistente para gestionar proyectos
+                    </h1>
+                    <p class="lead mb-4">
+                        Ya no mas papeles perdidos ni calificaciones olvidadas. Aqui puedes organizar todos los proyectos de tus estudiantes de forma simple y rapida.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="/crear" class="btn btn-google btn-lg">
+                            <i class="bi bi-plus-circle"></i> Empezar a crear
+                        </a>
+                        <a href="/proyectos" class="btn btn-outline-google btn-lg">
+                            <i class="bi bi-list-ul"></i> Ver lo que tienes
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-illustration">
+                        <i class="bi bi-kanban display-1 text-white opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seccion de Caracteristicas -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold">¿Que puedes hacer aqui?</h2>
+                    <p class="text-muted">Te ayudo a mantener todo organizado de la manera mas simple posible</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-plus-circle feature-icon blue mb-3"></i>
+                            <h5 class="card-title">Registrar proyectos nuevos</h5>
+                            <p class="card-text">
+                                Cuando tus estudiantes entreguen un proyecto, solo necesitas 3 clicks para registrarlo. Sin complicaciones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-list-ul feature-icon green mb-3"></i>
+                            <h5 class="card-title">Ver todo en un lugar</h5>
+                            <p class="card-text">
+                                Todos tus proyectos organizados en una tabla clara. Puedes ver estadisticas rapidas y encontrar lo que buscas al instante.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-star feature-icon yellow mb-3"></i>
+                            <h5 class="card-title">Calificar sin perder tiempo</h5>
+                            <p class="card-text">
+                                Asigna calificaciones mientras revisas los proyectos. Los colores te ayudan a identificar rapidamente el nivel de cada trabajo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seccion de Ejemplo -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center mb-4">
+                <div class="col-12">
+                    <h3 class="fw-bold">Asi se ve cuando ya tienes proyectos</h3>
+                    <p class="text-muted">Un vistazo rapido de lo que puedes lograr</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="card border-0 bg-white shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-people-fill text-primary fs-1 mb-2"></i>
+                            <h4 class="text-primary">6</h4>
+                            <p class="text-muted mb-0">Proyectos registrados</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-white shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-star-fill text-warning fs-1 mb-2"></i>
+                            <h4 class="text-warning">8.2</h4>
+                            <p class="text-muted mb-0">Promedio general</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-white shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-trophy-fill text-success fs-1 mb-2"></i>
+                            <h4 class="text-success">9.3</h4>
+                            <p class="text-muted mb-0">Mejor calificacion</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-white shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-collection-fill text-info fs-1 mb-2"></i>
+                            <h4 class="text-info">4</h4>
+                            <p class="text-muted mb-0">Grupos diferentes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">
+                Sistema de Gestion de Proyectos - Desarrollado con Node.js, Express y Bootstrap - MATGA Industries 2025
+            </p>
+        </div>  
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
